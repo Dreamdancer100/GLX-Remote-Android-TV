@@ -108,6 +108,29 @@ For support: **info@glx-tools.de**
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 The GLX program family
+
+GLX Remote Android TV belongs to these GLX program groups:
+
+**GLX Remote** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-remote&type=repositories)
+- [GLX Remote Windows](https://github.com/Dreamdancer100/GLX-Remote-Windows) – remote support for Windows PCs, Android phones and Android TV
+- [GLX Remote Client](https://github.com/Dreamdancer100/GLX-Remote-Client) – free receiver for remote help on Windows
+- [GLX Remote Quick](https://github.com/Dreamdancer100/GLX-Remote-Quick) – portable remote help for Windows, no installation
+- [GLX macOS Remote Basis](https://github.com/Dreamdancer100/GLX-Remote-macOS) – remote support from your Mac
+- [GLX Remote macOS Client](https://github.com/Dreamdancer100/GLX-Remote-macOS-Client) – free Mac app to receive remote help
+- [GLX Remote Android](https://github.com/Dreamdancer100/GLX-Remote-Android) – free remote help for Android phones and tablets
+
+**Android TV** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-android-tv&type=repositories)
+- [GLX Media Android TV](https://github.com/Dreamdancer100/GLX-Media-Android-TV) – Android TV / Google TV app for GLX Media Server
+- [GLX Media TV One](https://github.com/Dreamdancer100/GLX-Media-TV-One) – standalone media library for Android TV, no server needed
+- [GLX Explorer TV](https://github.com/Dreamdancer100/GLX-Explorer-TV) – file manager for Android TV
+
+🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 License
 
 Copyright © 2026 GLX Tools – Gordon Lehmann. All rights reserved.  
