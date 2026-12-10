@@ -88,6 +88,91 @@ Install the app once, open it and press Enable under Allow control. Then switch 
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+### 🔗 Who controls, who receives
+
+Control always comes from **GLX Remote Windows**. All other programs in the group are receivers: they show a GLX ID and a password, ask before every connection and can then be viewed and operated.
+
+```mermaid
+flowchart LR
+    W["🖥️ GLX Remote Windows<br/>(helper)"]
+    W -- controls --> W2["🖥️ GLX Remote Windows<br/>on another PC"]
+    W -- controls --> C["💻 GLX Remote Client<br/>(installed)"]
+    W -- controls --> Q["⚡ GLX Remote Quick<br/>(no installation)"]
+    W -- controls --> A["📱 GLX Remote Android<br/>(phone, tablet)"]
+    W -- controls --> T["📺 GLX Remote TV<br/>(Android TV, Google TV, Fire TV)"]
+    G(["🌐 GLX server<br/>GLX Remote relay"]) -. relays over the internet .- W
+```
+
+| Program | Device | Role |
+|---|---|---|
+| **GLX Remote Windows** | Windows 10 and 11 | **Controls** other devices and can also receive help |
+| **GLX Remote Client** | Windows | **Receives**, installed once, waits in the notification area |
+| **GLX Remote Quick** | Windows, a single EXE | **Receives**, no installation, new password for every session |
+| **GLX Remote Android** | Android phones and tablets from Android 6 | **Receives**, picture and chat, control via accessibility service |
+| **GLX Remote Android TV** (app "GLX Remote TV") | Android TV, Google TV, Fire TV from Android 6 | **Receives**, with a remote control in the helper's session window |
+| GLX server (GLX Remote relay) | Server | Brokers connections over the internet and only passes on the end-to-end encrypted data |
+
+- On the same network devices connect **directly**, over the internet through the **GLX server**.
+- GLX Remote Windows and GLX Remote Client can also be linked to a **GLX Cloud**. Cloud administrators then control the PC right in the web browser (for example in GLX Browser, Chrome, Edge or Firefox).
+- The installed version and Quick share the same GLX ID on a PC. When the installed version starts, it closes a running Quick. When Quick starts while the installed version is running, it brings that window to the front and closes itself.
+
+### 📺 The app on the TV
+
+| Area | Content |
+|---|---|
+| **Get help** (left) | GLX ID and password large side by side, buttons "Allow remote access" and "New password", "Start with the device" (already on for TVs), "Home screen" |
+| **Allow control** (right) | Turn-on button straight to the accessibility settings, with help if the switch jumps back (accessibility shortcut or one-time unlock from the PC) |
+| **Running session** (right) | "Connected to …", Disconnect button and the latest chat messages |
+
+- The page fills the TV in landscape without scrolling and can be operated entirely with the **TV remote**.
+- Starts from the Android TV and Google TV launcher, with its own TV banner.
+- Messages from the helper appear **at the top right above any app**, also in the launcher.
+- Takes over the **design** the helper set in GLX Remote Windows (12 designs: GLX Neon, Dark, Light, Black, Ocean, Forest, Sunset, Ruby, Sand, Lavender, Silbermuschel, High contrast).
+- German or English, depending on the device language.
+
+### 🏠 Your own launcher as home screen
+
+Many people use their own launcher instead of the normal home screen. The helper's Home key opens exactly the launcher you really use. With the "Home screen" button in the app you cycle through the automatically detected launcher, every installed launcher and System.
+
+Detected among others: Projectivy, Google TV, Android TV home, Fire TV, ATV Launcher (Free and Pro), Wolf Launcher, Nova Launcher, Microsoft Launcher.
+
+### 🎮 What the helper can do from the PC
+
+- **Remote control** fixed to the right of the TV picture, in the look of your device: **Homatics**, **Philips (Ambilight)** or **Android TV**. The look is chosen automatically from manufacturer, model and device name (Philips also as TP Vision or by model number).
+- Remote keys: power menu, settings, D-pad with OK, back, home, recent apps, volume up, volume down, mute, notifications, previous track, play/pause, next track.
+- **App keys:** Netflix, YouTube, Prime Video, Disney+ (Homatics), Netflix and YouTube (Philips), Netflix, YouTube, Prime Video and Google Play (Android TV).
+- **Keyboard:** arrow keys and Enter work like the remote, typing works directly.
+- **Mouse:** click apps and tiles, right click = context menu, mouse back button = back. The **mouse wheel** scrolls app rows left and right, otherwise up and down, also beyond the visible edge. Shift + mouse wheel scrolls rows sideways.
+- **14 device keys** in the "Keys" menu, plus Display (quality, 5 to 30 frames per second), Snip, Chat, Reload, Full screen and Disconnect.
+- If control is off on the TV, the remote on the helper's side shows a notice.
+
+### 📡 Devices
+
+| Device type | Notes |
+|---|---|
+| Android TV | from Android 6, e.g. Homatics, Nvidia Shield, Xiaomi, Philips, Sony (older models), Metz, Telefunken |
+| Google TV | e.g. Chromecast with Google TV, Google TV Streamer, Sony from 2021, TCL, Sharp |
+| Fire TV | Fire TV Stick and Cube; if the entry is missing in accessibility, viewing and chat still work |
+| Not possible | TVs without Android: Samsung (Tizen), LG (webOS), Hisense with VIDAA, Philips with Titan OS |
+
+From Android 13 the app uses real D-pad commands, on older devices it moves the focus itself. Even with Android 6 almost everything works on the TV.
+
+### 🔐 Connection and security
+
+- **GLX ID** with 9 digits, stays the same on the device. **Password** with 6 characters without look-alikes, "New password" at any time.
+- Every connection needs GLX ID, password and your **confirmation** (declined after 60 seconds without an answer). Then Android itself asks once more for screen sharing ("Start now").
+- After **5 wrong passwords** further attempts are blocked for **5 minutes**.
+- Same protocol as GLX Remote for Windows: **end-to-end encryption** with ECDH P-256 and AES-GCM, password proof via HMAC-SHA256. Directly on the home network, over the internet through the GLX server (TLS, the app brings the certificate itself for Android 6 and 7).
+- Control runs through the **accessibility service "GLX Remote Steuerung"**, only during a session you allowed. No developer or debugging mode needed, GLX Remote does not read any content.
+- Switch **"Allow remote access"**: off = nobody can connect.
+- **Back** on the start page asks: **Close** completely or stay reachable **In background**.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Android TV or Google TV from Android 6
